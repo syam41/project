@@ -3680,7 +3680,7 @@ Freq: 6h
      #/module/2         module notes
      #/topic/2/5        one topic
    ========================================================= */
-const PAGES = ["home", "experiments", "modules", "projects", "resources", "tools", "lab"];
+const PAGES = ["home", "cc", "ds", "experiments", "modules", "projects", "resources", "tools", "lab", "hackathon", "skills", "career"];
 
 /* Navigates without reloading the page. */
 function go(path) {
@@ -3707,13 +3707,26 @@ function renderRoute() {
 function showPage(name) {
     const page = PAGES.indexOf(name) === -1 ? null : name;
 
+    /* a detail screen (exp / sub / module / topic) still belongs to the
+       Data Science subject, so the Subjects item stays highlighted */
+    const hashHead = String(location.hash || "").replace(/^#\/?/, "").split("/")[0];
+    const dsHeads = ["ds", "experiments", "modules", "tools", "resources", "lab", "exp", "sub", "module", "topic"];
+    const onDs = dsHeads.indexOf(page || hashHead) !== -1;
+
     document.querySelectorAll("[data-page-section]").forEach(function (section) {
         section.hidden = section.getAttribute("data-page-section") !== page;
     });
 
-    document.querySelectorAll(".nav-btn").forEach(function (btn) {
+    document.querySelectorAll(".nav-btn[data-page]").forEach(function (btn) {
         btn.classList.toggle("active", Boolean(page) && btn.dataset.page === page);
     });
+
+    document.querySelectorAll(".nav-menu-item[data-page]").forEach(function (item) {
+        item.classList.toggle("active", Boolean(page) && item.dataset.page === page);
+    });
+
+    const subjectsToggle = document.getElementById("subjectsToggle");
+    if (subjectsToggle) subjectsToggle.classList.toggle("active", onDs);
 
     const view = document.getElementById("view");
     if (view) view.hidden = page !== null;
@@ -4098,6 +4111,145 @@ function renderProjects() {
     const grid = document.getElementById("projectGrid");
     if (!grid || typeof projects === "undefined") return;
     grid.innerHTML = projects.map(projectCardHtml).join("");
+}
+
+/* ---------- CC page (Cloud Computing course handout) ---------- */
+function renderCc() {
+    const meta = document.getElementById("ccMeta");
+    const list = document.getElementById("ccCho");
+    if (!meta || !list || typeof ccCourse === "undefined") return;
+
+    const total = ccCourse.modules.reduce(function (sum, m) {
+        return sum + Number(m.periods || 0);
+    }, 0);
+
+    meta.innerHTML = "" +
+        '<div class="cc-meta-stats">' +
+        '   <div class="cc-stat"><b>Modules</b><span>' + ccCourse.modules.length + '</span></div>' +
+        '   <div class="cc-stat"><b>Total periods</b><span>' + total + '</span></div>' +
+        '   <div class="cc-stat"><b>Faculty</b><span>' + escapeHtml(ccCourse.faculty) + '</span></div>' +
+        '</div>' +
+        '<p class="cc-program">' + escapeHtml(ccCourse.program) + '</p>';
+
+    list.innerHTML = ccCourse.modules.map(function (m) {
+        const topics = m.topics.map(function (t) {
+            return '<p class="cho-topic"><span class="cho-topic-h">' + escapeHtml(t.h) + '.</span> ' +
+                   escapeHtml(t.p) + '</p>';
+        }).join("");
+        return "" +
+            '<section class="tool-group cho-module">' +
+            '   <div class="tool-group-head">' +
+            '       <h3>Module ' + escapeHtml(m.no) + ' &mdash; ' + escapeHtml(m.title) + '</h3>' +
+            '       <span class="tool-count">' + escapeHtml(String(m.periods)) + ' periods</span>' +
+            '   </div>' +
+            topics +
+            '</section>';
+    }).join("");
+}
+
+/* ---------- DETAILS BOARDS (Hackathon / Skill Learn / Career) ----------
+   Each board lets the student add their own "heading + details" notes.
+   Notes are saved in this browser (localStorage) so they survive reloads. */
+const BOARDS = {
+    hackathon: { key: "mbu.details.hackathon" },
+    skills:    { key: "mbu.details.skills" },
+    career:    { key: "mbu.details.career" }
+};
+
+function boardStore(name) {
+    const cfg = BOARDS[name];
+    if (!cfg) return [];
+    try {
+        const raw = localStorage.getItem(cfg.key);
+        const arr = raw ? JSON.parse(raw) : [];
+        return Array.isArray(arr) ? arr : [];
+    } catch (err) {
+        return [];
+    }
+}
+
+function boardSave(name, items) {
+    const cfg = BOARDS[name];
+    if (!cfg) return;
+    try { localStorage.setItem(cfg.key, JSON.stringify(items)); }
+    catch (err) { /* storage full or disabled - keep the on screen copy */ }
+}
+
+function renderBoard(name) {
+    const root = document.getElementById("board-" + name);
+    if (!root) return;
+
+    const items = boardStore(name);
+    const ordered = items.slice().reverse(); /* newest first */
+
+    const list = ordered.length
+        ? ordered.map(function (item, i) {
+            const realIndex = items.length - 1 - i;
+            const body = escapeHtml(item.data || "").replace(/\n/g, "<br>");
+            return "" +
+                '<article class="detail-card">' +
+                '   <div class="detail-card-head">' +
+                '       <h3>' + escapeHtml(item.heading || "") + '</h3>' +
+                '       <button type="button" class="detail-del" title="Delete this detail" ' +
+                         'onclick="deleteDetail(\'' + name + '\',' + realIndex + ')">&#10005;</button>' +
+                '   </div>' +
+                (body ? '   <p class="detail-data">' + body + '</p>' : "") +
+                '</article>';
+        }).join("")
+        : '<p class="board-empty">Nothing added yet. Press ADD DETAIL to add a heading and its details.</p>';
+
+    root.innerHTML = "" +
+        '<div class="board-bar">' +
+        '   <button type="button" class="btn-add" onclick="toggleDetailForm(\'' + name + '\')">&#43; ADD DETAIL</button>' +
+        '</div>' +
+        '<form class="detail-form" id="form-' + name + '" hidden onsubmit="saveDetail(event, \'' + name + '\')">' +
+        '   <label class="detail-label">Heading' +
+        '       <input type="text" class="detail-input" id="head-' + name + '" ' +
+                'placeholder="e.g. Smart India Hackathon 2026" maxlength="120" autocomplete="off">' +
+        '   </label>' +
+        '   <label class="detail-label">Details' +
+        '       <textarea class="detail-textarea" id="data-' + name + '" rows="4" ' +
+                'placeholder="Write the details here..." maxlength="4000"></textarea>' +
+        '   </label>' +
+        '   <div class="detail-form-actions">' +
+        '       <button type="submit" class="btn-overview">Save detail</button>' +
+        '       <button type="button" class="btn-lab-ghost" onclick="toggleDetailForm(\'' + name + '\')">Cancel</button>' +
+        '   </div>' +
+        '</form>' +
+        '<div class="board-list">' + list + '</div>';
+}
+
+function toggleDetailForm(name) {
+    const form = document.getElementById("form-" + name);
+    if (!form) return;
+    form.hidden = !form.hidden;
+    if (!form.hidden) {
+        const head = document.getElementById("head-" + name);
+        if (head) head.focus();
+    }
+}
+
+function saveDetail(event, name) {
+    if (event && event.preventDefault) event.preventDefault();
+    const head = document.getElementById("head-" + name);
+    const data = document.getElementById("data-" + name);
+    const heading = (head && head.value ? head.value : "").trim();
+    const details = (data && data.value ? data.value : "").trim();
+
+    if (!heading) { if (head) head.focus(); return; }
+
+    const items = boardStore(name);
+    items.push({ heading: heading, data: details, at: Date.now() });
+    boardSave(name, items);
+    renderBoard(name); /* clears the form and re-paints the list */
+}
+
+function deleteDetail(name, index) {
+    const items = boardStore(name);
+    if (index < 0 || index >= items.length) return;
+    items.splice(index, 1);
+    boardSave(name, items);
+    renderBoard(name);
 }
 
 /* =========================================================
@@ -5348,11 +5500,45 @@ function labMatplotlib(prefix, button) {
    ========================================================= */
 document.addEventListener("DOMContentLoaded", function () {
 
-    /* main navigation */
-    document.querySelectorAll(".nav-btn").forEach(function (btn) {
+    /* main navigation - top-level buttons and Subjects menu items */
+    document.querySelectorAll(".nav-btn[data-page], .nav-menu-item[data-page]").forEach(function (btn) {
         btn.addEventListener("click", function () {
             go("/" + btn.dataset.page);
+            closeSubjects();
         });
+    });
+
+    /* Subjects dropdown: opens on click, closes on outside click and Escape */
+    var subjectsToggle = document.getElementById("subjectsToggle");
+    var subjectsMenu = document.getElementById("subjectsMenu");
+    var subjectsWrap = document.getElementById("subjectsDropdown");
+
+    function closeSubjects() {
+        if (!subjectsMenu) return;
+        subjectsMenu.hidden = true;
+        if (subjectsToggle) {
+            subjectsToggle.setAttribute("aria-expanded", "false");
+            subjectsToggle.classList.remove("open");
+        }
+    }
+    function openSubjects() {
+        if (!subjectsMenu) return;
+        subjectsMenu.hidden = false;
+        if (subjectsToggle) {
+            subjectsToggle.setAttribute("aria-expanded", "true");
+            subjectsToggle.classList.add("open");
+        }
+    }
+
+    if (subjectsToggle) subjectsToggle.addEventListener("click", function (event) {
+        event.stopPropagation();
+        if (subjectsMenu.hidden) openSubjects(); else closeSubjects();
+    });
+    document.addEventListener("click", function (event) {
+        if (subjectsWrap && !subjectsWrap.contains(event.target)) closeSubjects();
+    });
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") closeSubjects();
     });
 
     /* back bar (full screen views) */
@@ -5390,6 +5576,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
     renderModules();
     renderProjects();
+    renderCc();
+    renderBoard("hackathon");
+    renderBoard("skills");
+    renderBoard("career");
     renderResources();
     renderTools();
     renderExperimentsLab();

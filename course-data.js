@@ -565,3 +565,62 @@ const moduleNotes = [
     ]
   }
 ];
+/* -------------------------------------------------------------
+   6. CLOUD COMPUTING  (shown on the CC page as the course handout)
+   Straight from the course handout supplied for 22CS / CC.
+   topic: { h: heading, p: the topic text as it appears in the CHO }
+   ------------------------------------------------------------- */
+const ccCourse = {
+    title: "Cloud Computing (CC)",
+    program: "B.Tech. Computer Science and Engineering (Data Science)",
+    faculty: "S. BOSUBABU SIR",
+    modules: [
+        {
+            no: "1",
+            title: "Fundamental Cloud Computing and Virtualization",
+            periods: 10,
+            topics: [
+                { h: "Cloud Computing", p: "Origin and influences, Basic concepts and terminology, Goals and benefits, Risks and challenges, Roles and boundaries and Cloud characteristics." },
+                { h: "Introduction to Virtualization", p: "Characteristics, Taxonomy of virtualization technologies, Pros and cons of virtualization, Virtualization Technologies: Xen, VMware and Hyper-V." }
+            ]
+        },
+        {
+            no: "2",
+            title: "Understanding Cloud Models and Architectures",
+            periods: 8,
+            topics: [
+                { h: "Cloud Models", p: "NIST model, Cloud Cube model, Deployment models: Public, Private, Hybrid and Community; Service models: IaaS, PaaS and SaaS." },
+                { h: "Understanding Cloud Architecture", p: "Exploring the Cloud Computing Stack: Composability, Infrastructure, Platforms, Virtual Appliances, Communication Protocols, Applications; Connecting to the Cloud: The Jolicloud Netbook OS and Chromium OS - The Browser as an Operating System." }
+            ]
+        },
+        {
+            no: "3",
+            title: "Understanding Cloud Services, Applications and Capacity Planning",
+            periods: 9,
+            topics: [
+                { h: "Understanding Cloud Services and Applications", p: "Infrastructure as a Service (IaaS): IaaS workloads, Pods, aggregation, and silos; Platform as a Service (PaaS), Software as a Service (SaaS): SaaS characteristics, Open SaaS and SOA, Salesforce.com and CRM SaaS; Identity as a Service (IDaaS): Identity, Networked identity service classes, Identity system codes of conduct, IDaaS interoperability; Compliance as a Service (CaaS)." },
+                { h: "Capacity Planning", p: "Defining Baseline and Metrics: Baseline measurements, System metrics, Load Testing, Resource ceilings, Server and instance types; Network Capacity and Scaling." }
+            ]
+        },
+        {
+            no: "4",
+            title: "Exploring Platform as a Service (PaaS)",
+            periods: 10,
+            topics: [
+                { h: "PaaS Application Frameworks", p: "Drupal, Eccentex AppBase 3.0, LongJump, Squarespace, WaveMaker and Wolf Frameworks." },
+                { h: "Exploring PaaS using Google Web Services", p: "Surveying the Google Application Portfolio, Google Toolkit and Working with the Google App Engine." },
+                { h: "Exploring PaaS using Microsoft Cloud Services", p: "Exploring Microsoft Cloud Services, Defining the Windows Azure Platform, Windows Live: Windows Live Essentials, Windows Live Home and Windows Live for Mobile." }
+            ]
+        },
+        {
+            no: "5",
+            title: "Exploring Infrastructure as a Service (IaaS)",
+            periods: 8,
+            topics: [
+                { h: "Amazon Web Services", p: "Understanding Amazon Web Services, Amazon Web Service Components and Services, Working with the Elastic Compute Cloud (EC2): Amazon Machine Images, Pricing models, System images and software, Creating an account and instance on EC2." },
+                { h: "Amazon Storage Systems", p: "Working with Amazon Storage Systems: Amazon Simple Storage System (S3), Amazon Elastic Block Store (EBS) and CloudFront." },
+                { h: "Amazon Database Services", p: "Understanding Amazon Database Services: Amazon SimpleDB, Amazon Relational Database Service (RDS) and Choosing a database for AWS." }
+            ]
+        }
+    ]
+};

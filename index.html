@@ -24,12 +24,24 @@
 
     <nav class="main-nav" aria-label="Main">
       <button type="button" class="nav-btn active" data-page="home">HOME</button>
-      <button type="button" class="nav-btn" data-page="experiments">EXPERIMENTS</button>
-      <button type="button" class="nav-btn" data-page="modules">MODULES</button>
+      <button type="button" class="nav-btn" data-page="cc">CC</button>
+
+      <div class="nav-dropdown" id="subjectsDropdown">
+        <button type="button" class="nav-btn nav-dropdown-toggle" id="subjectsToggle"
+                aria-haspopup="true" aria-expanded="false">SUBJECTS <span class="nav-caret">&#9662;</span></button>
+        <div class="nav-dropdown-menu" id="subjectsMenu" hidden>
+          <button type="button" class="nav-menu-item" data-page="cc">CC &mdash; Cloud Computing</button>
+          <button type="button" class="nav-menu-item nav-menu-parent" data-page="ds">DS &mdash; Data Science Lab</button>
+          <button type="button" class="nav-menu-item nav-menu-sub" data-page="experiments">Experiments</button>
+          <button type="button" class="nav-menu-item nav-menu-sub" data-page="modules">Modules</button>
+          <button type="button" class="nav-menu-item nav-menu-sub" data-page="tools">Tools</button>
+        </div>
+      </div>
+
+      <button type="button" class="nav-btn" data-page="hackathon">HACKATHON</button>
       <button type="button" class="nav-btn" data-page="projects">PROJECTS</button>
-      <button type="button" class="nav-btn" data-page="resources">RESOURCES</button>
-      <button type="button" class="nav-btn" data-page="tools">TOOLS</button>
-      <button type="button" class="nav-btn" data-page="lab">LAB</button>
+      <button type="button" class="nav-btn" data-page="skills">SKILL LEARN</button>
+      <button type="button" class="nav-btn" data-page="career">CAREER</button>
     </nav>
 
     <div class="course-badge">
@@ -43,8 +55,45 @@
 
 <main>
 
+  <!-- ================= HOME (generic landing) ================= -->
+  <section class="page home-page" data-page-section="home">
+    <div class="page-head">
+      <p class="page-kicker">Student Record</p>
+      <h1 class="page-title">P. SYAM SANKAR</h1>
+      <p class="page-sub">Coursework, experiments and notes, organised by subject.</p>
+    </div>
+
+    <div class="tool-grid home-grid">
+      <a class="tool-card" href="#/cc">
+        <span class="tool-name">CC <span class="arrow">&#8594;</span></span>
+        <p class="tool-use">Cloud Computing &mdash; the full course handout, models, services and AWS.</p>
+      </a>
+      <a class="tool-card" href="#/ds">
+        <span class="tool-name">DS <span class="arrow">&#8594;</span></span>
+        <p class="tool-use">Data Science Lab &mdash; experiments, module notes and tools.</p>
+      </a>
+      <a class="tool-card" href="#/hackathon">
+        <span class="tool-name">Hackathon <span class="arrow">&#8594;</span></span>
+        <p class="tool-use">Problem statements, teams and results.</p>
+      </a>
+      <a class="tool-card" href="#/projects">
+        <span class="tool-name">Projects <span class="arrow">&#8594;</span></span>
+        <p class="tool-use">Data science project ideas with data, skills and steps.</p>
+      </a>
+      <a class="tool-card" href="#/skills">
+        <span class="tool-name">Skill Learn <span class="arrow">&#8594;</span></span>
+        <p class="tool-use">Skills to learn, with your own notes.</p>
+      </a>
+      <a class="tool-card" href="#/career">
+        <span class="tool-name">Career <span class="arrow">&#8594;</span></span>
+        <p class="tool-use">Roles, preparation and next steps.</p>
+      </a>
+    </div>
+  </section>
+
+
   <!-- ================= HERO ================= -->
-  <section class="hero" data-page-section="home">
+  <section class="hero" data-page-section="ds">
     <div class="hero-inner">
       <h1 class="hero-title">
         <span>DATA SCIENCE</span>
@@ -58,7 +107,7 @@
   </section>
 
   <!-- ============ STORY (left) + STUDENT PROFILE (right) ============ -->
-  <section class="intro" data-page-section="home">
+  <section class="intro" data-page-section="ds">
 
     <div class="intro-story">
       <div class="story-head">
@@ -152,6 +201,81 @@
       </div>
     </aside>
 
+  </section>
+
+
+  <!-- ================= DS HUB QUICK LINKS ================= -->
+  <section class="page ds-hub" data-page-section="ds">
+    <div class="page-head">
+      <p class="page-kicker">Data Science Lab</p>
+      <h2 class="page-title">EXPLORE THE<br><span>LAB</span></h2>
+      <p class="page-sub">The experiments, module notes, tools, resources and the Python practice room.</p>
+    </div>
+
+    <div class="tool-grid home-grid">
+      <a class="tool-card" href="#/experiments">
+        <span class="tool-name">Experiments <span class="arrow">&#8594;</span></span>
+        <p class="tool-use">Six experiments with code, recorded output and videos.</p>
+      </a>
+      <a class="tool-card" href="#/modules">
+        <span class="tool-name">Modules <span class="arrow">&#8594;</span></span>
+        <p class="tool-use">Five modules with long notes and flowcharts.</p>
+      </a>
+      <a class="tool-card" href="#/tools">
+        <span class="tool-name">Tools <span class="arrow">&#8594;</span></span>
+        <p class="tool-use">Every tool used here, linked to its official site.</p>
+      </a>
+      <a class="tool-card" href="#/resources">
+        <span class="tool-name">Resources <span class="arrow">&#8594;</span></span>
+        <p class="tool-use">Docs, datasets, courses and practice platforms.</p>
+      </a>
+      <a class="tool-card" href="#/lab">
+        <span class="tool-name">Python Lab <span class="arrow">&#8594;</span></span>
+        <p class="tool-use">A real Python 3 sandbox that runs in your browser.</p>
+      </a>
+    </div>
+  </section>
+
+  <!-- ================= CLOUD COMPUTING ================= -->
+  <section class="page" id="pageCc" data-page-section="cc" hidden>
+    <div class="page-head">
+      <p class="page-kicker">Home / Subjects / CC</p>
+      <h1 class="page-title">CLOUD<br><span>COMPUTING (CC)</span></h1>
+      <p class="page-sub">Course handout for Cloud Computing.</p>
+    </div>
+
+    <div class="cc-meta" id="ccMeta"></div>
+    <div class="cho-list" id="ccCho"></div>
+  </section>
+
+  <!-- ================= HACKATHON ================= -->
+  <section class="page" data-page-section="hackathon" hidden>
+    <div class="page-head">
+      <p class="page-kicker">Home / Hackathon</p>
+      <h1 class="page-title">HACKATHON</h1>
+      <p class="page-sub">Add hackathon details here - press ADD DETAIL, then enter a heading and its details.</p>
+    </div>
+    <div class="board" id="board-hackathon"></div>
+  </section>
+
+  <!-- ================= SKILL LEARN ================= -->
+  <section class="page" data-page-section="skills" hidden>
+    <div class="page-head">
+      <p class="page-kicker">Home / Skill Learn</p>
+      <h1 class="page-title">SKILL LEARN</h1>
+      <p class="page-sub">Add the skills you are learning here - press ADD DETAIL, then enter a heading and its details.</p>
+    </div>
+    <div class="board" id="board-skills"></div>
+  </section>
+
+  <!-- ================= CAREER ================= -->
+  <section class="page" data-page-section="career" hidden>
+    <div class="page-head">
+      <p class="page-kicker">Home / Career</p>
+      <h1 class="page-title">CAREER</h1>
+      <p class="page-sub">Add career notes here - press ADD DETAIL, then enter a heading and its details.</p>
+    </div>
+    <div class="board" id="board-career"></div>
   </section>
 
   <!-- ================= EXPERIMENTS ================= -->
